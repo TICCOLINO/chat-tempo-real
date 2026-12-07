@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat em tempo real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="join" class="join">
+    <form id="join-form" autocomplete="off">
+      <h1>Chat em tempo real</h1>
+      <p>Escolha um nome para entrar na conversa.</p>
+      <label for="name-input">Seu nome</label>
+      <input id="name-input" maxlength="20" required autofocus>
+      <p id="join-error" class="error" role="alert" hidden></p>
+      <button type="submit">Entrar no chat</button>
+    </form>
+  </main>
+
+  <div id="chat" class="chat" hidden>
+    <aside class="people">
+      <h2><span id="count">0</span> online</h2>
+      <ul id="users"></ul>
+    </aside>
+    <section class="room">
+      <header>
+        <h1>Sala geral</h1>
+        <span id="status" class="status">Conectando…</span>
+      </header>
+      <ol id="messages" aria-live="polite"></ol>
+      <p id="chat-error" class="error" role="alert" hidden></p>
+      <form id="composer" autocomplete="off">
+        <input id="text-input" maxlength="500" placeholder="Escreva uma mensagem" aria-label="Mensagem">
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
